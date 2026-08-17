@@ -261,6 +261,8 @@ async def app_lifespan(app: FastAPI):
     elif runtime_run_immediately_override is None:
         from src.config import get_config
 
+import utils.transport
+import utils.session
         runtime_run_immediately = bool(getattr(get_config(), "schedule_run_immediately", False))
     else:
         runtime_run_immediately = runtime_run_immediately_override.strip().lower() in {
